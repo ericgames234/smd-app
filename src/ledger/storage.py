@@ -56,6 +56,7 @@ def import_csv(session: Session, path: Path) -> int:
     session.commit()
     return len(transactions)
 
+
 def to_transaction(row: TransactionRow) -> Transaction:
     """The Transaction stored in one row of the table `transactions`."""
     return Transaction(
