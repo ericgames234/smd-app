@@ -64,9 +64,7 @@ def list_transactions(
     account: str | None = None,
     category: str | None = None,
 ) -> list[TransactionOut]:
-    return storage.load_transactions(
-        session, account=account, category=category
-    )
+    return storage.load_transactions(session, account=account, category=category)
 
 
 @app.get("/api/transactions/{transaction_id}")
@@ -91,6 +89,7 @@ def create_transaction(new: NewTransaction, session: SessionDep) -> TransactionO
             detail=str(error),
         ) from error
 
+
 @app.delete(
     "/api/transactions/{transaction_id}", status_code=status.HTTP_204_NO_CONTENT
 )
@@ -99,6 +98,7 @@ def delete_transaction(transaction_id: int, session: SessionDep) -> None:
         raise HTTPException(
             status.HTTP_404_NOT_FOUND, f"there is no transaction {transaction_id}"
         )
+
 
 @app.get("/api/reports/spending")
 def spending(session: SessionDep) -> dict[str, Decimal]:
