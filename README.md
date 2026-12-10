@@ -16,3 +16,11 @@ Personal finance ledger for the command line: balances, spending and monthly rep
 ## Author
 
 ericgames234
+
+## Run it with Docker
+
+1. Run `cp .env.example .env` and choose a password in `.env`.
+2. Run `docker compose up --build`.
+3. Load the data: `DATABASE_URL=postgresql://ledger:<password>@localhost:5432/ledger uv run ledger import`
+
+Page: http://localhost:8080. API: http://localhost:8000/docs.
