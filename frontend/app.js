@@ -35,8 +35,7 @@ async function errorMessage(response) {
   if (body.detail) {
     if (Array.isArray(body.detail)) {
       // For a 422, show all the problems
-      return `${status}: ${body.detail.map((p) => `${p.loc.join(".")}: ${p.msg}`).join(", ")}`;
-    }
+      return `${status}: ${body.detail.map((p) => `${p.loc.at(-1)}: ${p.msg}`).join("; ")}`;    }
     // For a 400 or a 404, show the single problem
     return `${status}: ${body.detail}`;
   } 
@@ -54,8 +53,7 @@ async function loadAccounts() {
   accountsList.replaceChildren(); // empty the list
   for (const account of accounts) {
     const item = document.createElement("li");
-    item.textContent = `${account.name}: ${account.balance.toFixed(2)}`;
-    accountsList.append(item);
+    item.textContent = `${account.name}: ${account.balance}`;    accountsList.append(item);
   }
 }
 
